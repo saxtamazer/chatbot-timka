@@ -1,0 +1,13 @@
+<div class="main-container">
+  <aside class="sidebar">
+    <app-filters [subjects]="subjects$ | async" [faculties]="faculties$ | async" (filtersChanged)="onFiltersChange($event)"></app-filters>
+  </aside>
+  <main class="chat-area">
+    <div class="results-container">
+      <app-program-list [programs]="programs" [isLoading]="isLoading"></app-program-list>
+    </div>
+    <footer class="chat-input-area">
+      <app-chat-placeholder></app-chat-placeholder>
+    </footer>
+  </main>
+</div>

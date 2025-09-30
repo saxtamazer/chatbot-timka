@@ -1,0 +1,27 @@
+<form [formGroup]="filterForm" class="filters-container">
+  <h2>Фильтры</h2>
+  <div class="filter-group">
+    <h3>Предметы ЕГЭ</h3>
+    <ng-container formArrayName="subjects">
+        <div *ngFor="let subject of subjects; let i = index" class="checkbox-wrapper">
+            <input type="checkbox" [id]="'sub-' + subject.id" [formControlName]="i">
+            <label [for]="'sub-' + subject.id">{{ subject.name }}</label>
+        </div>
+    </ng-container>
+  </div>
+  <div class="filter-group">
+    <h3>Факультет</h3>
+    <select formControlName="faculty">
+      <option value="">Все факультеты</option>
+      <option *ngFor="let faculty of faculties" [value]="faculty.id">{{ faculty.name }}</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label for="passing_score__lte">Мой балл ЕГЭ (до): {{ filterForm.get('passing_score__lte')?.value }}</label>
+    <input type="range" id="passing_score__lte" formControlName="passing_score__lte" min="100" max="310">
+  </div>
+  <div class="filter-group">
+    <label for="tuition_fee__lte">Стоимость до: {{ filterForm.get('tuition_fee__lte')?.value | number }} ₽</label>
+    <input type="range" id="tuition_fee__lte" formControlName="tuition_fee__lte" min="0" max="600000" step="10000">
+  </div>
+</form>

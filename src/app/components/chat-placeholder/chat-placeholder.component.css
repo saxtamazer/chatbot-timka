@@ -1,0 +1,5 @@
+.chat-wrapper { display: flex; background: #fff; border-radius: 28px; padding: 0.5rem 0.75rem; border: 1px solid #dadce0; box-shadow: 0 1px 6px rgba(32,33,36,0.05); transition: box-shadow .2s; max-width: 900px; margin: 0 auto; }
+.chat-wrapper:hover { box-shadow: 0 1px 6px rgba(32,33,36,0.1); }
+.chat-wrapper input { flex-grow: 1; border: none; outline: none; padding: 0 1rem; font-size: 1rem; background: transparent; color: #202124; }
+.chat-wrapper input::placeholder { color: #5f6368; }
+.chat-wrapper button { border: none; background: transparent; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: not-allowed; opacity: 0.5; }

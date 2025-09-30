@@ -1,0 +1,18 @@
+<div *ngIf="isLoading" class="loading">
+  <div class="spinner"></div>
+  <p>Загрузка программ...</p>
+</div>
+<div *ngIf="!isLoading">
+  <div *ngFor="let program of programs" class="program-card">
+    <h3><a [href]="'/program/' + program.slug" target="_blank">{{ program.name }}</a></h3>
+    <p class="profile">{{ program.profile }}</p>
+    <div class="details">
+      <span class="detail-item"><strong>Факультет:</strong> {{ program.faculty }}</span>
+      <span class="detail-item"><strong>Проходной балл:</strong> {{ program.passing_score || 'Нет данных' }}</span>
+      <span class="detail-item"><strong>Стоимость:</strong> {{ program.tuition_fee ? (program.tuition_fee | number) + ' ₽/год' : 'Нет данных' }}</span>
+    </div>
+  </div>
+  <div *ngIf="programs.length === 0" class="no-results">
+    <p>По вашему запросу ничего не найдено. Попробуйте изменить фильтры.</p>
+  </div>
+</div>
